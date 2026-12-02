@@ -47,7 +47,7 @@ class Prediccion(BaseModel):
     temperatura_predicha: float
 
 
-@app.get("/", include_in_schema=False)
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
 def inicio():
     return RedirectResponse(url="/docs")
 
