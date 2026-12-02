@@ -3,7 +3,9 @@
 # de un servidor dependiendo del tiempo que permanece trabajando bajo una carga constante.
 
 import io
+from pathlib import Path
 
+import joblib
 import matplotlib
 matplotlib.use("Agg")  # backend sin ventana (necesario en servidores como Render)
 import matplotlib.pyplot as plt
@@ -11,10 +13,9 @@ import pandas as pd
 from fastapi import FastAPI, Query
 from fastapi.responses import RedirectResponse, Response
 from pydantic import BaseModel, Field
-from sklearn.linear_model import LinearRegression
 from sklearn.metrics import r2_score
 
-# ---------------- Datos y entrenamiento ----------------
+# ---------------- Datos y modelo ----------------
 df = pd.DataFrame({
     "horas": [1, 2, 3, 4, 5, 6, 7, 8],
     "temp":  [25, 28, 31, 35, 38, 42, 45, 49]
@@ -23,8 +24,9 @@ df = pd.DataFrame({
 X = df[["horas"]]
 y = df["temp"]
 
-modelo = LinearRegression()
-modelo.fit(X, y)
+# Modelo ya entrenado, generado con:  python entrenar.py
+RUTA_MODELO = Path(__file__).parent / "modelo.pkl"
+modelo = joblib.load(RUTA_MODELO)
 r2 = r2_score(y, modelo.predict(X))
 
 # ---------------- API ----------------

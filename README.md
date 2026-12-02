@@ -12,9 +12,15 @@ Regresión lineal (scikit-learn) servida con FastAPI. Predice la temperatura de 
 | POST | `/predecir` | Predicción con body `{"horas": 10}` |
 | GET | `/grafico` | Gráfico de dispersión + recta (PNG) |
 
+## Modelo (.pkl)
+`entrenar.py` entrena la regresión y la guarda con joblib en `modelo.pkl`.
+`main.py` no entrena: solo carga `modelo.pkl` al arrancar.
+Si cambian los datos, vuelve a ejecutar `python entrenar.py` y sube el nuevo `modelo.pkl`.
+
 ## Ejecutar en local
 ```
 pip install -r requirements.txt
+python entrenar.py      # solo si no existe modelo.pkl
 uvicorn main:app --reload
 ```
 Abrir http://127.0.0.1:8000/docs
